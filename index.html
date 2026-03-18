@@ -35,6 +35,8 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            gap: 40px; /* Espacio entre la tarjeta y las fotos */
+            padding: 20px;
         }
 
         .card-portada {
@@ -44,9 +46,34 @@
             border-radius: 25px;
             box-shadow: 0 15px 35px rgba(0,0,0,0.2);
             text-align: center;
-            max-width: 700px;
-            width: 90%;
+            max-width: 650px; /* Reducido un poco para dar espacio a las fotos */
+            width: 100%;
             border: 2px solid rgba(255, 255, 255, 0.5);
+            flex-shrink: 0; /* No se achica si no hay espacio */
+        }
+
+        /* --- Estilos para la galería de fotos lateral --- */
+        .portada-photos {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            height: 80vh; /* Ocupa el 80% del alto de la pantalla */
+            justify-content: center;
+        }
+
+        .photo-item {
+            width: 200px; /* Ancho de las fotos */
+            height: 45%; /* Alto proporcional */
+            border-radius: 20px;
+            overflow: hidden;
+            border: 5px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Recorta la imagen para que llene el contenedor sin deformarse */
         }
 
         .materia-tag {
@@ -172,10 +199,30 @@
         .seccion-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); border-bottom-color: #0072ff; }
         .seccion-card h3 { margin: 10px 0; color: #0072ff; font-size: 1.3rem; }
 
+        /* Adaptación móvil */
+        @media (max-width: 900px) {
+            .full-page-portada {
+                flex-direction: column;
+                justify-content: flex-start;
+                height: auto;
+                padding-top: 50px;
+            }
+            .portada-photos {
+                flex-direction: row;
+                height: auto;
+                margin-top: 30px;
+            }
+            .photo-item {
+                width: 150px;
+                height: 200px;
+            }
+        }
+
         @media (max-width: 600px) {
             .info-grid { grid-template-columns: 1fr; }
             .presentacion-avatar { flex-direction: column; text-align: center; }
             .carpeta-digital-text { font-size: 2.5rem; }
+            .portada-photos { flex-direction: column; align-items: center; }
         }
     </style>
 </head>
@@ -206,6 +253,16 @@
                 <span>▼</span>
             </div>
         </div>
+
+        <aside class="portada-photos">
+            <div class="photo-item">
+                <img src="foto1.png" alt="Foto personal Benjamin Mollier en playa de noche">
+            </div>
+            <div class="photo-item">
+                <img src="foto2.png" alt="Foto grupal con compañeros de curso">
+            </div>
+        </aside>
+
     </section>
 
     <section class="container-panel">
